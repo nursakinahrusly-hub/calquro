@@ -22,13 +22,12 @@
     unpaid: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2",
     part: "M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M19 8v6 M22 11h-6",
     raise: "M3 17l6-6 4 4 8-8 M14 7h7v7",
-    backpay: "M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5 M12 7v5l3 2",
     encash: "M3 7h18v10H3z M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
     workdays: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M16 2v4 M8 2v4 M3 10h18 M9 16l2 2 4-4",
     balance: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M16 2v4 M8 2v4 M3 10h18 M8 15h4 M8 18h7",
     go: "M9 6l6 6-6 6", back: "M15 6l-6 6 6 6"
   };
-  var ORDER = ["unpaid", "part", "raise", "backpay", "encash", "workdays", "balance"];
+  var ORDER = ["unpaid", "part", "raise", "encash", "workdays", "balance"];
 
   var T = {
     tagline: ["Payroll tools, without the guesswork.", "Alat payroll, tanpa meneka."],
@@ -43,17 +42,25 @@
     guide: ["Guide for small employers: Hirelah", "Panduan untuk majikan kecil: Hirelah"],
     t_unpaid: ["Unpaid leave", "Cuti tanpa gaji"], s_unpaid: ["Pay after unpaid days", "Gaji selepas hari tanpa gaji"],
     t_part: ["New hire or leaver", "Pekerja baru atau berhenti"], s_part: ["Pay for part of a month", "Gaji untuk sebahagian bulan"],
-    t_raise: ["Salary change", "Gaji bertukar"], s_raise: ["Old and new salary in one month", "Gaji lama dan baharu dalam satu bulan"],
-    t_backpay: ["Back pay", "Bayaran tertunggak"], s_backpay: ["Salary changed from a past date", "Gaji bertukar dari tarikh lepas"],
+    t_raise: ["Salary change", "Gaji bertukar"], s_raise: ["Old and new salary, month by month", "Gaji lama dan baharu, bulan demi bulan"],
     backStarts: ["New salary started on", "Gaji baharu bermula pada"],
     backTo: ["Back pay up to (month)", "Bayaran tertunggak hingga (bulan)"],
+    payTo: ["Pay up to (month)", "Gaji hingga (bulan)"],
+    payToHelp: ["Optional. Leave empty to show only the month the new salary starts. Fill in to list every month up to it.", "Pilihan. Biar kosong untuk bulan gaji baharu bermula sahaja. Isi untuk senarai setiap bulan hingga bulan itu."],
+    payTotal: ["Total payable", "Jumlah perlu dibayar"],
+    adjNote: ["Months before the last one show only the difference between the new and old salary, from the date the new salary starts. The last month shows the full month at the new salary.", "Bulan sebelum bulan terakhir hanya menunjukkan beza antara gaji baharu dan gaji lama, dari tarikh gaji baharu bermula. Bulan terakhir menunjukkan gaji penuh bulan itu pada gaji baharu."],
+    totalRow: ["Total", "Jumlah"],
+    colPeriod: ["Period cover", "Tempoh"], colMonth: ["Month", "Bulan"],
+    colWork: ["Workdays in month", "Hari bekerja dalam bulan"], colCal: ["Days in month", "Hari dalam bulan"],
+    colDays: ["Days working", "Hari bekerja"], colBasic: ["Basic pay", "Gaji pokok"],
+    colDaily: ["Daily rate", "Kadar harian"], colGross: ["Gross pay", "Gaji kasar"],
     needBack: ["Enter both salaries, the date the new salary started and the last month to adjust.", "Masukkan kedua-dua gaji, tarikh gaji baharu bermula dan bulan terakhir untuk dilaraskan."],
     badBack: ["The last month cannot be before the month the new salary started.", "Bulan terakhir tidak boleh sebelum bulan gaji baharu bermula."],
     tooMany: ["That is more than 36 months. Split it into smaller periods.", "Itu lebih daripada 36 bulan. Pecahkan kepada tempoh yang lebih kecil."],
     backPos: ["Back pay owed", "Bayaran tertunggak"], backNeg: ["Overpaid", "Lebih bayar"],
     backSub: ["for {n} month(s)", "untuk {n} bulan"],
     backHead: ["Month", "Bulan"], backDays: ["Days at new salary", "Hari pada gaji baharu"],
-    backStat: ["Back pay is wages. Statutory contributions (EPF, SOCSO, EIS or CPF) are not calculated here. Check the official rules.", "Bayaran tertunggak ialah gaji. Caruman berkanun (KWSP, PERKESO, SIP atau CPF) tidak dikira di sini. Semak peraturan rasmi."],
+    backStat: ["These are wages only. Statutory contributions (EPF, SOCSO, EIS or CPF) are not calculated here. Check the official rules.", "Ini gaji sahaja. Caruman berkanun (KWSP, PERKESO, SIP atau CPF) tidak dikira di sini. Semak peraturan rasmi."],
     backOver: ["A negative amount means the employee was paid more than the new salary. Recovering an overpayment may be limited by law, so check the official rules before deducting.", "Jumlah negatif bermakna pekerja dibayar lebih daripada gaji baharu. Menuntut balik lebih bayar mungkin dihadkan oleh undang-undang, jadi semak peraturan rasmi sebelum memotong."],
     sgTable2: ["Working days are counted from the calendar: Sunday is the rest day, and a half-day Saturday counts as 0.5. If MOM's working days table for the month differs, the result will differ too.", "Hari bekerja dikira daripada kalendar: Ahad ialah hari rehat, dan separuh hari Sabtu dikira 0.5. Jika jadual hari bekerja MOM untuk bulan itu berbeza, hasil juga akan berbeza."],
     backFull: ["full month", "bulan penuh"],
@@ -261,9 +268,14 @@
     for (var i = 0; i < n && i < 40; i++) { out.push({ y: y, m: m }); m++; if (m > 12) { m = 1; y++; } }
     return { n: n, list: out };
   }
-  function backResult(total, cnt, rows, notes) {
-    return { label: total < 0 ? t("backNeg") : t("backPos"), value: money(Math.abs(total)), sub: t("backSub", { n: cnt }),
-      head: [t("backHead"), t("backDays"), t("amount")], rows: rows, notes: notes };
+  function perLabel(mo, a, b) {
+    var mn = MONL[lang][mo.m - 1];
+    return lang === "ms" ? a + "–" + b + " " + mn + " " + mo.y : mn + " " + a + "–" + b + ", " + mo.y;
+  }
+  function payResult(total, n, rows, notes, wdKey) {
+    return { label: t("payTotal"), value: money(total), sub: t("backSub", { n: n }),
+      head: [t("colPeriod"), t("colMonth"), t(wdKey), t("colDays"), t("colBasic"), t("colDaily"), t("colGross")],
+      rows: rows, total: [t("totalRow"), "", "", "", "", "", num2(total)], num: [2, 3, 4, 5, 6], notes: notes };
   }
   var MY = {
     unpaid: {
@@ -316,54 +328,34 @@
     raise: {
       src: [["srcAmend", U.EA18A], ["srcAct", U.EA]],
       fields: function () { return [
-        fld("r-month", t("month"), "month", { value: curMonth(), full: true }),
         fld("r-old", t("oldSal") + " (RM)", "number"),
         fld("r-new", t("newSal") + " (RM)", "number"),
-        fld("r-date", t("newStarts"), "date", { full: true })
+        fld("r-date", t("newStarts"), "date", { full: true }),
+        fld("r-to", t("payTo"), "month", { full: true, help: t("payToHelp") })
       ]; },
       compute: function () {
-        var mo = P.ym(V("r-month")); if (!mo) return { msg: t("needMonth") };
-        var s1 = P.cents(V("r-old")), s2 = P.cents(V("r-new")), d = P.pd(V("r-date"));
-        if (!s1 || !s2 || !d) return { msg: t("needNew") };
-        var D = P.dim(mo.y, mo.m);
-        if (d.getUTCFullYear() !== mo.y || d.getUTCMonth() + 1 !== mo.m) return { msg: t("badRaiseDate"), bad: true };
-        var day = d.getUTCDate(), r = P.raise({ s1: s1, s2: s2, day: day, D: D }), mn = MON[lang][mo.m - 1], rows = [];
-        if (r.d1 > 0) rows.push(["1 – " + r.d1 + " " + mn + " @ " + num2(s1), String(r.d1), num2(r.a) + "  (" + num2(s1) + " × " + r.d1 + " ÷ " + D + ")"]);
-        rows.push([day + " – " + D + " " + mn + " @ " + num2(s2), String(r.d2), num2(r.b) + "  (" + num2(s2) + " × " + r.d2 + " ÷ " + D + ")"]);
-        return { label: t("changePay", { m: monthName(mo) }), value: money(r.total), sub: "", head: [t("period"), t("daysCol"), t("amount")], rows: rows, notes: [["warn", t("noteAct")], ["info", t("noteRound")]] };
-      }
-    },
-    backpay: {
-      src: [["srcAmend", U.EA18A], ["srcAct", U.EA]],
-      fields: function () { return [
-        fld("b-old", t("oldSal") + " (RM)", "number"),
-        fld("b-new", t("newSal") + " (RM)", "number"),
-        fld("b-date", t("backStarts"), "date", { full: true }),
-        fld("b-to", t("backTo"), "month", { value: curMonth(), full: true })
-      ]; },
-      compute: function () {
-        var s1 = P.cents(V("b-old")), s2 = P.cents(V("b-new")), d = P.pd(V("b-date")), to = P.ym(V("b-to"));
-        if (!s1 || !s2 || !d || !to) return { msg: t("needBack") };
-        var from = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }, bl = backList(from, to);
+        var s1 = P.cents(V("r-old")), s = P.cents(V("r-new")), d = P.pd(V("r-date"));
+        if (!s1 || !s || !d) return { msg: t("needNew") };
+        var from = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }, to = V("r-to") ? P.ym(V("r-to")) : from;
+        var bl = to ? backList(from, to) : { n: 0 };
         if (bl.n < 1) return { msg: t("badBack"), bad: true };
         if (bl.n > 36) return { msg: t("tooMany"), bad: true };
-        var rows = [], total = 0;
+        var rows = [], total = 0, last = bl.n - 1;
         bl.list.forEach(function (mo, i) {
-          var D = P.dim(mo.y, mo.m), lbl = MON[lang][mo.m - 1] + " " + mo.y, diff, days, calc;
-          if (i === 0) {
-            var r = P.raise({ s1: s1, s2: s2, day: d.getUTCDate(), D: D });
-            diff = r.total - s1; days = r.d2 + " / " + D;
-            calc = num2(r.a) + " + " + num2(r.b) + " − " + num2(s1);
-          } else {
-            diff = s2 - s1; days = t("backFull");
-            calc = num2(s2) + " − " + num2(s1);
-          }
-          total += diff;
-          rows.push([lbl, days, num2(diff) + "  (" + calc + ")"]);
+          var D = P.dim(mo.y, mo.m), day = i === 0 ? d.getUTCDate() : 1, days = D - day + 1, mn = MONL[lang][mo.m - 1], g, basic;
+          if (i === last) {
+            if (day > 1) {
+              var g0 = P.part({ s: s1, days: day - 1, D: D }).pay;
+              rows.push([perLabel(mo, 1, day - 1), mn, String(D), String(day - 1), num2(s1), num2(Math.round(s1 / D)), num2(g0)]);
+              total += g0;
+            }
+            basic = s;
+          } else basic = s - s1;
+          g = P.part({ s: basic, days: days, D: D }).pay;
+          rows.push([perLabel(mo, day, D), mn, String(D), String(days), num2(basic), num2(Math.round(basic / D)), num2(g)]);
+          total += g;
         });
-        var notes = [["warn", t("noteAct")], ["info", t("noteRound")], ["info", t("backStat")]];
-        if (total < 0) notes.push(["warn", t("backOver")]);
-        return backResult(total, bl.n, rows, notes);
+        return payResult(total, bl.n, rows, [["warn", t("noteAct")], ["info", t("adjNote")], ["info", t("noteRound")], ["info", t("backStat")]], "colCal");
       }
     },
     encash: {
@@ -469,66 +461,38 @@
       }
     },
     raise: {
-      src: [["srcSal", U.MOMSAL], ["srcInc", U.MOMINC]],
+      src: [["srcSal", U.MOMSAL], ["srcInc", U.MOMINC], ["srcDed", U.MOMDED]],
       fields: function () { return [
-        fld("r-month", t("month"), "month", { value: curMonth(), full: true }),
         fld("r-old", t("oldSal") + " (S$)", "number"),
         fld("r-new", t("newSal") + " (S$)", "number"),
         fld("r-pat", t("pattern"), "select", { full: true, help: t("patHelp"), options: patOpts() }),
-        fld("r-date", t("newStarts"), "date", { full: true })
+        fld("r-date", t("newStarts"), "date", { full: true }),
+        fld("r-to", t("payTo"), "month", { full: true, help: t("payToHelp") })
       ]; },
       compute: function () {
-        var mo = P.ym(V("r-month")); if (!mo) return { msg: t("needMonth") };
-        var g1 = P.cents(V("r-old")), g2 = P.cents(V("r-new")), d = P.pd(V("r-date"));
-        if (!g1 || !g2 || !d) return { msg: t("needNew") };
-        if (d.getUTCFullYear() !== mo.y || d.getUTCMonth() + 1 !== mo.m) return { msg: t("badRaiseDate"), bad: true };
-        var pat = V("r-pat"), D = P.dim(mo.y, mo.m), day = d.getUTCDate();
-        var first = new Date(Date.UTC(mo.y, mo.m - 1, 1)), last = new Date(Date.UTC(mo.y, mo.m - 1, D));
-        var W = P.workDays(mo.y, mo.m, pat);
-        var w1 = day > 1 ? P.workRange(first, new Date(d.getTime() - 86400000), pat) : 0;
-        var w2 = P.workRange(d, last, pat);
-        var r = P.sgRaise({ g1: g1, g2: g2, W: W, w1: w1, w2: w2 }), mn = MON[lang][mo.m - 1], rows = [[t("wWorkDays"), dn(W)]];
-        if (day > 1) rows.push(["1 – " + (day - 1) + " " + mn + " @ " + num2(g1), dn(w1), num2(r.a) + "  (" + num2(g1) + " ÷ " + dn(W) + " × " + dn(w1) + ")"]);
-        rows.push([day + " – " + D + " " + mn + " @ " + num2(g2), dn(w2), num2(r.b) + "  (" + num2(g2) + " ÷ " + dn(W) + " × " + dn(w2) + ")"]);
-        return { label: t("changePay", { m: monthName(mo) }), value: money(r.total), sub: "", head: [t("period"), t("daysCol"), t("amount")], rows: rows,
-          notes: [["warn", t("sgRaise")], ["info", t("sgTable2")], ["info", t("sgRound")]] };
-      }
-    },
-    backpay: {
-      src: [["srcSal", U.MOMSAL], ["srcInc", U.MOMINC], ["srcDed", U.MOMDED]],
-      fields: function () { return [
-        fld("b-old", t("oldSal") + " (S$)", "number"),
-        fld("b-new", t("newSal") + " (S$)", "number"),
-        fld("b-pat", t("pattern"), "select", { full: true, help: t("patHelp"), options: patOpts() }),
-        fld("b-date", t("backStarts"), "date", { full: true }),
-        fld("b-to", t("backTo"), "month", { value: curMonth(), full: true })
-      ]; },
-      compute: function () {
-        var g1 = P.cents(V("b-old")), g2 = P.cents(V("b-new")), d = P.pd(V("b-date")), to = P.ym(V("b-to"));
-        if (!g1 || !g2 || !d || !to) return { msg: t("needBack") };
-        var from = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }, bl = backList(from, to);
+        var g0 = P.cents(V("r-old")), g = P.cents(V("r-new")), d = P.pd(V("r-date"));
+        if (!g0 || !g || !d) return { msg: t("needNew") };
+        var from = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }, to = V("r-to") ? P.ym(V("r-to")) : from;
+        var bl = to ? backList(from, to) : { n: 0 };
         if (bl.n < 1) return { msg: t("badBack"), bad: true };
         if (bl.n > 36) return { msg: t("tooMany"), bad: true };
-        var pat = V("b-pat"), rows = [], total = 0;
+        var pat = V("r-pat"), rows = [], total = 0, last = bl.n - 1;
         bl.list.forEach(function (mo, i) {
-          var D = P.dim(mo.y, mo.m), W = P.workDays(mo.y, mo.m, pat), lbl = MON[lang][mo.m - 1] + " " + mo.y, diff, days, calc;
-          if (i === 0) {
-            var first = new Date(Date.UTC(mo.y, mo.m - 1, 1)), last = new Date(Date.UTC(mo.y, mo.m - 1, D)), day = d.getUTCDate();
-            var w1 = day > 1 ? P.workRange(first, new Date(d.getTime() - 86400000), pat) : 0;
-            var w2 = P.workRange(d, last, pat);
-            var r = P.sgRaise({ g1: g1, g2: g2, W: W, w1: w1, w2: w2 });
-            diff = r.total - g1; days = dn(w2) + " / " + dn(W);
-            calc = num2(r.a) + " + " + num2(r.b) + " − " + num2(g1);
-          } else {
-            diff = g2 - g1; days = t("backFull");
-            calc = num2(g2) + " − " + num2(g1);
-          }
-          total += diff;
-          rows.push([lbl, days, num2(diff) + "  (" + calc + ")"]);
+          var D = P.dim(mo.y, mo.m), W = P.workDays(mo.y, mo.m, pat), day = i === 0 ? d.getUTCDate() : 1, mn = MONL[lang][mo.m - 1], basic, amt;
+          var w2 = P.workRange(new Date(Date.UTC(mo.y, mo.m - 1, day)), new Date(Date.UTC(mo.y, mo.m - 1, D)), pat);
+          if (i === last) {
+            if (day > 1) {
+              var w1 = P.workRange(new Date(Date.UTC(mo.y, mo.m - 1, 1)), new Date(Date.UTC(mo.y, mo.m - 1, day - 1)), pat), a0 = P.sgPart({ g: g0, worked: w1, W: W }).pay;
+              rows.push([perLabel(mo, 1, day - 1), mn, dn(W), dn(w1), num2(g0), num2(Math.round(g0 / W)), num2(a0)]);
+              total += a0;
+            }
+            basic = g;
+          } else basic = g - g0;
+          amt = P.sgPart({ g: basic, worked: w2, W: W }).pay;
+          rows.push([perLabel(mo, day, D), mn, dn(W), dn(w2), num2(basic), num2(Math.round(basic / W)), num2(amt)]);
+          total += amt;
         });
-        var notes = [["warn", t("sgRaise")], ["info", t("sgTable2")], ["info", t("backStat")], ["info", t("sgRound")]];
-        if (total < 0) notes.push(["warn", t("backOver")]);
-        return backResult(total, bl.n, rows, notes);
+        return payResult(total, bl.n, rows, [["warn", t("sgRaise")], ["info", t("adjNote")], ["info", t("sgTable2")], ["info", t("backStat")], ["info", t("sgRound")]], "colWork");
       }
     },
     encash: {
@@ -658,10 +622,16 @@
       if (r.sub) box.appendChild(el("div", { class: "rs", text: r.sub }));
       out.appendChild(box);
       var tb = el("table"), hr = el("tr");
-      r.head.forEach(function (h) { hr.appendChild(el("th", { scope: "col", text: h })); });
+      var num = r.num || [];
+      r.head.forEach(function (h, ci) { hr.appendChild(el("th", { scope: "col", text: h, class: num.indexOf(ci) > -1 ? "r" : "" })); });
+      if (r.head.length > 5) tb.className = "wide";
       tb.appendChild(el("thead", null, [hr]));
       var body = el("tbody");
-      r.rows.forEach(function (row) { var tr = el("tr"); row.forEach(function (c) { tr.appendChild(el("td", { text: c })); }); body.appendChild(tr); });
+      r.rows.concat(r.total ? [r.total] : []).forEach(function (row, ri) {
+        var tr = el("tr", { class: r.total && ri === r.rows.length ? "tot" : "" });
+        row.forEach(function (c, ci) { tr.appendChild(el("td", { text: c, class: num.indexOf(ci) > -1 ? "r" : "" })); });
+        body.appendChild(tr);
+      });
       tb.appendChild(body);
       out.appendChild(el("div", { class: "tw" }, [tb]));
       var tools = el("div", { class: "tools" });
@@ -677,7 +647,7 @@
       r.notes.forEach(function (n) { out.appendChild(el("div", { class: "note " + n[0] }, [el("p", { text: n[1] })])); });
       var lines = ["Calquro | " + t(cty) + " | " + t("t_" + id), r.label + ": " + r.value];
       if (r.sub) lines.push(r.sub);
-      r.rows.forEach(function (row) { lines.push(row.join(" | ")); });
+      r.rows.concat(r.total ? [r.total] : []).forEach(function (row) { lines.push(row.join(" | ")); });
       holder.text = lines.join("\n");
     }
     f.addEventListener("input", render);

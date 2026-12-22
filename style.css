@@ -107,3 +107,11 @@ th{background:#E3E7FF}
 
 .brand .logo{height:58px}
 .top{padding:6px 16px}
+
+table.wide{font-size:12px}
+table.wide th,table.wide td{padding:7px 3px}
+table.wide td{white-space:nowrap}
+@media (max-width:560px){table.wide th:nth-child(2),table.wide td:nth-child(2){display:none}}
+th.r,td.r{text-align:right}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink);background:var(--accent-bg,#E3E7FF)}
+table.wide td:first-child{white-space:normal;width:86px}
