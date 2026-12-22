@@ -5,7 +5,7 @@
   var lang = "en";
   var cty = "my";
   var carryDays = "";
-  var FIRSTHIRE = "https://claude.ai/artifact/VeDq9uqJF5QgXKm33rdiTd";
+  var FIRSTHIRE = "https://nursakinahrusly-hub.github.io/hirelah/";
   var U = {
     EA: "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20%28Akta%20265%29.pdf",
     EA18A: "https://jtksm.mohr.gov.my/sites/default/files/2023-03/1.%20Employment%20%28Amendment%29%20Act%20A1651%20BI%20%281%29.pdf",
