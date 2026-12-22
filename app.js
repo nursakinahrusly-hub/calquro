@@ -160,7 +160,7 @@
     wProRata: ["Pro-rated entitlement", "Kelayakan pro-rata"],
     monthsWord: ["month(s)", "bulan"],
     calculated: ["calculated", "dikira"], entered: ["entered by you", "dimasukkan oleh anda"],
-    noteAct: ["The Employment Act formula (s.18A) covers employees earning RM4,000 or less a month and manual workers. For others, follow the contract. This uses the same method.", "Formula Akta Kerja (s.18A) meliputi pekerja bergaji RM4,000 sebulan atau kurang dan pekerja manual. Bagi yang lain, ikut kontrak. Kalkulator ini guna kaedah yang sama."],
+    noteAct: ["The Employment Act formula (s.18A) applies to employees on a monthly rate of pay in Peninsular Malaysia and Labuan, whatever the salary. In Sabah and Sarawak, check the local labour law. This uses the same method.", "Formula Akta Kerja (s.18A) terpakai kepada pekerja bergaji bulanan di Semenanjung Malaysia dan Labuan, tanpa mengira gaji. Di Sabah dan Sarawak, semak undang-undang buruh tempatan. Kalkulator ini guna kaedah yang sama."],
     noteNoFine: ["Fines and penalty deductions are not allowed.", "Denda dan potongan hukuman tidak dibenarkan."],
     note26: ["The 26-day rate is common company practice. The Act's own formula uses the days in the month.", "Kadar 26 hari ialah amalan syarikat yang lazim. Formula Akta sendiri guna hari dalam bulan."],
     noteRound: ["Each amount is rounded to the nearest sen, and the total is the sum of the rounded lines.", "Setiap jumlah dibundarkan ke sen terdekat, dan jumlah besar ialah hasil tambah baris yang dibundarkan."],
